@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adarshh X Esports</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #ff6b00;
+    --primary-dark: #cc5500;
+    --accent: #00e5ff;
+    --accent2: #ff003c;
+    --bg: #050a0f;
+    --bg2: #0a1520;
+    --bg3: #0f1e2e;
+    --card: #0d1a26;
+    --card2: #112233;
+    --text: #e8f4ff;
+    --muted: #7a9bb5;
+    --border: rgba(0,229,255,0.15);
+    --glow: 0 0 20px rgba(255,107,0,0.4);
+    --glow2: 0 0 20px rgba(0,229,255,0.3);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated BG */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 40% at 50% 0%, rgba(255,107,0,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 30% at 80% 100%, rgba(0,229,255,0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Grid overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5,10,15,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+  }
+
+  .logo span { color: var(--accent); -webkit-text-fill-color: var(--accent); }
+
+  nav { display: flex; gap: 0.5rem; }
+  nav button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 0.5rem 1.2rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    position: relative;
+  }
+  nav button::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 2px;
+    background: var(--primary);
+    transition: width 0.2s;
+  }
+  nav button:hover, nav button.active {
+    color: var(--text);
+  }
+  nav button.active::after, nav button:hover::after { width: 60%; }
+  nav button.active { color: var(--primary); }
+
+  /* ── MAIN ── */
+  main { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+  /* ── WELCOME OVERLAY ── */
+  #welcomeOverlay {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(5,10,15,0.97);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 1.5rem;
+    animation: fadeInOverlay 0.5s ease;
+  }
+  @keyframes fadeInOverlay { from { opacity:0 } to { opacity:1 } }
+
+  .welcome-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 900;
+    text-align: center;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{filter:brightness(1)} 50%{filter:brightness(1.3)} }
+
+  .welcome-sub {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.3rem;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .welcome-msg {
+    font-size: 1.1rem;
+    color: var(--accent);
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 0.1em;
+    text-align: center;
+    animation: fadeSlide 1s ease 0.5s both;
+  }
+  @keyframes fadeSlide { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  .welcome-btn {
+    margin-top: 1rem;
+    padding: 0.9rem 3rem;
+    background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+    border: none;
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    border-radius: 4px;
+    cursor: pointer;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: all 0.2s;
+    animation: fadeSlide 1s ease 0.8s both;
+  }
+  .welcome-btn:hover { transform: scale(1.05); box-shadow: var(--glow); }
+
+  .fire-ring {
+    width: 160px; height: 160px;
+    border: 3px solid var(--primary);
+    border-radius: 50%;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    animation: spin 8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg) } }
+  .fire-ring::before {
+    content: '';
+    position: absolute; inset: 10px;
+    border: 1px dashed var(--accent);
+    border-radius: 50%;
+    animation: spin 4s linear infinite reverse;
+  }
+  .fire-icon { font-size: 4rem; animation: none; }
+
+  /* ── SECTIONS ── */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 3rem 0;
+  }
+  .hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem,5vw,3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--primary) 0%, #ffaa00 40%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-width: 500px;
+    margin: 0 auto 2rem;
+    line-height: 1.6;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    max-width: 500px;
+    margin: 0 auto 2rem;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat-card .num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--primary);
+    display: block;
+  }
+  .stat-card .lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+  }
+
+  .card-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .card-title::before {
+    content: '';
+    width: 4px; height: 18px;
+    background: var(--primary);
+    border-radius: 2px;
+  }
+
+  /* ── TABS ── */
+  .tab-row {
+    display: flex; gap: 0.5rem; margin-bottom: 1.5rem;
+  }
+  .tab {
+    padding: 0.5rem 1.5rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--muted);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+  }
+  .tab.active, .tab:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* ── FORM ELEMENTS ── */
+  .form-group { margin-bottom: 1rem; }
+  label {
+    display: block;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  input, select {
+    width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    padding: 0.7rem 1rem;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(255,107,0,0.15); }
+  input::placeholder { color: var(--muted); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 2rem;
+    background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+    border: none;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.2s;
+    position: relative;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: var(--glow); filter: brightness(1.1); }
+  .btn:active { transform: translateY(0); }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    clip-path: none;
+    border-radius: 6px;
+  }
+  .btn-outline:hover { background: rgba(0,229,255,0.1); box-shadow: var(--glow2); }
+
+  .btn-danger {
+    background: linear-gradient(90deg, var(--accent2), #990025);
+  }
+
+  /* ── POINTS SECTION ── */
+  .points-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .ptab {
+    flex: 1; text-align: center;
+    padding: 0.7rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .ptab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .balance-display {
+    background: linear-gradient(135deg, var(--bg3), var(--card2));
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .balance-display .pts {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    display: block;
+  }
+  .balance-display .lbl { color: var(--muted); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* ── TOURNAMENT CARDS ── */
+  .tournament-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.2rem; }
+
+  .t-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .t-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(255,107,0,0.2); }
+
+  .t-card-banner {
+    height: 6px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+  }
+  .t-card-body { padding: 1.2rem; }
+
+  .t-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+  .t-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .t-badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .badge-open { background: rgba(0,229,0,0.15); color: #00e676; border: 1px solid rgba(0,229,0,0.3); }
+  .badge-full { background: rgba(255,60,0,0.15); color: #ff6b00; border: 1px solid rgba(255,60,0,0.3); }
+  .badge-live { background: rgba(255,0,60,0.15); color: #ff003c; border: 1px solid rgba(255,0,60,0.3); animation: blink 1s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+  .t-details { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem; }
+  .t-detail { font-size: 0.85rem; }
+  .t-detail .key { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .t-detail .val { color: var(--text); font-weight: 600; font-family: 'Rajdhani', sans-serif; font-size: 1rem; }
+
+  .slots-bar { margin-bottom: 1rem; }
+  .slots-label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.3rem; }
+  .slots-track { height: 6px; background: var(--bg2); border-radius: 3px; overflow: hidden; }
+  .slots-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.5s ease; }
+
+  /* ── POPUP ── */
+  .popup-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 500;
+    background: rgba(5,10,15,0.85);
+    align-items: center; justify-content: center;
+  }
+  .popup-overlay.show { display: flex; animation: fadeIn 0.2s ease; }
+
+  .popup {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    text-align: center;
+    max-width: 380px;
+    width: 90%;
+    position: relative;
+  }
+  .popup-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+  .popup h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent);
+  }
+  .popup p { color: var(--muted); line-height: 1.6; font-size: 0.95rem; }
+  .popup .close-btn {
+    margin-top: 1.5rem;
+    padding: 0.7rem 2.5rem;
+    background: var(--primary);
+    border: none;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .popup .close-btn:hover { background: var(--primary-dark); }
+
+  .success-ring {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(0,229,118,0.1);
+    border: 2px solid #00e676;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 2rem;
+  }
+
+  /* ── REDEEM LIST ── */
+  .code-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.5rem; max-height: 300px; overflow-y: auto; }
+  .code-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.5rem 0.8rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    color: var(--accent);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .code-item.used { opacity: 0.4; text-decoration: line-through; color: var(--muted); }
+  .code-item .copy-ico { cursor: pointer; opacity: 0.5; transition: opacity 0.2s; font-size: 0.8rem; }
+  .code-item .copy-ico:hover { opacity: 1; }
+
+  /* ── ADMIN PANEL ── */
+  .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+  /* ── UTILS ── */
+  .flex { display: flex; }
+  .gap-1 { gap: 0.5rem; }
+  .gap-2 { gap: 1rem; }
+  .mt-1 { margin-top: 0.5rem; }
+  .mt-2 { margin-top: 1rem; }
+  .text-center { text-align: center; }
+  .text-muted { color: var(--muted); font-size: 0.9rem; }
+  .highlight { color: var(--primary); font-weight: 700; }
+
+  @media (max-width: 600px) {
+    main { padding: 1rem; }
+    .admin-grid { grid-template-columns: 1fr; }
+    .tournament-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr; }
+    nav button { padding: 0.4rem 0.7rem; font-size: 0.8rem; }
+    .logo { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- WELCOME OVERLAY -->
+<div id="welcomeOverlay">
+  <div class="fire-ring">
+    <span class="fire-icon">🔥</span>
+  </div>
+  <div class="welcome-logo">ADARSHH X ESPORTS</div>
+  <div class="welcome-sub">Free Fire Tournament Platform</div>
+  <div class="welcome-msg">✦ Welcome, Champion! Created by <strong style="color:var(--primary)">ADARSHH</strong> ✦</div>
+  <button class="welcome-btn" onclick="dismissWelcome()">ENTER THE ARENA</button>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">ADARSHH <span>X</span> ESPORTS</div>
+    <nav>
+      <button class="active" onclick="showSection('home', this)">Home</button>
+      <button onclick="showSection('tournaments', this)">Tournaments</button>
+      <button onclick="showSection('points', this)">Points</button>
+      <button onclick="showSection('admin', this)">Admin</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME SECTION -->
+  <div id="home" class="section active">
+    <div class="hero">
+      <h1>DOMINATE THE<br>FREE FIRE ARENA</h1>
+      <p>Join tournaments, earn points, and prove you're the ultimate survivor. Register now and climb the leaderboard.</p>
+      <div class="stats-row">
+        <div class="stat-card"><span class="num" id="totalTourneys">0</span><span class="lbl">Tournaments</span></div>
+        <div class="stat-card"><span class="num" id="totalPlayers">0</span><span class="lbl">Players</span></div>
+        <div class="stat-card"><span class="num">₹5K+</span><span class="lbl">Prize Pool</span></div>
+      </div>
+      <button class="btn" onclick="showSection('tournaments', document.querySelector('nav button:nth-child(2)'))">BROWSE TOURNAMENTS</button>
+    </div>
+  </div>
+
+  <!-- TOURNAMENTS SECTION -->
+  <div id="tournaments" class="section">
+    <div class="card-title" style="font-family:Rajdhani;font-size:1.4rem;font-weight:700;letter-spacing:0.1em;color:var(--accent);text-transform:uppercase;display:flex;align-items:center;gap:0.5rem;margin-bottom:1.5rem;">🏆 Active Tournaments</div>
+
+    <div id="tournamentGrid" class="tournament-grid"></div>
+
+    <!-- Register Modal -->
+    <div class="card mt-2" id="registerCard" style="display:none;">
+      <div class="card-title">Register for <span id="regTourneyName" class="highlight">Tournament</span></div>
+      <div class="form-group"><label>In-game Name</label><input type="text" id="regName" placeholder="Your Free Fire username" /></div>
+      <div class="form-group"><label>UID</label><input type="text" id="regUID" placeholder="Free Fire UID" /></div>
+      <div class="form-group"><label>Phone Number</label><input type="text" id="regPhone" placeholder="10-digit mobile number" /></div>
+      <div class="form-group"><label>Entry Fee (Points)</label><input type="text" id="regFee" readonly /></div>
+      <div class="flex gap-2 mt-2">
+        <button class="btn" onclick="confirmRegister()">CONFIRM REGISTER</button>
+        <button class="btn btn-outline" onclick="cancelRegister()">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POINTS SECTION -->
+  <div id="points" class="section">
+    <div class="balance-display">
+      <span class="lbl">Your Balance</span>
+      <span class="pts" id="userBalance">0</span>
+      <span class="lbl">Points</span>
+    </div>
+
+    <div class="points-tabs">
+      <div class="ptab active" onclick="showPTab('redeem', this)">🎟 Redeem Code</div>
+      <div class="ptab" onclick="showPTab('esewa', this)">💳 eSewa Load</div>
+      <div class="ptab" onclick="showPTab('withdraw', this)">💰 Withdraw</div>
+    </div>
+
+    <!-- Redeem Code Tab -->
+    <div id="tab-redeem" class="card">
+      <div class="card-title">Redeem Code</div>
+      <div class="form-group"><label>Enter Redeem Code</label><input type="text" id="redeemInput" placeholder="e.g. AXE-ABCD-1234" /></div>
+      <button class="btn" onclick="redeemCode()">REDEEM NOW</button>
+      <p class="text-muted mt-1">Each code can only be used once. Points are added instantly.</p>
+    </div>
+
+    <!-- eSewa Tab -->
+    <div id="tab-esewa" class="card" style="display:none;">
+      <div class="card-title">Load Points via eSewa</div>
+      <div class="form-group"><label>eSewa Number</label><input type="text" id="esewaNum" placeholder="98XXXXXXXX" /></div>
+      <div class="form-group"><label>Amount (NPR)</label>
+        <select id="esewaAmount">
+          <option value="">Select amount</option>
+          <option value="100">NPR 100 → 100 Points</option>
+          <option value="200">NPR 200 → 220 Points (+10%)</option>
+          <option value="500">NPR 500 → 600 Points (+20%)</option>
+          <option value="1000">NPR 1000 → 1300 Points (+30%)</option>
+        </select>
+      </div>
+      <button class="btn" onclick="loadESewa()">SEND REQUEST</button>
+      <div class="card" style="margin-top:1rem;background:var(--bg3);">
+        <p style="font-size:0.85rem;color:var(--muted);line-height:1.7;">
+          📱 Send payment to eSewa ID: <strong style="color:var(--accent)">9800000000</strong><br>
+          📝 Use your phone number as reference<br>
+          ⏱ Points credited within 5–10 minutes after confirmation
+        </p>
+      </div>
+    </div>
+
+    <!-- Withdraw Tab -->
+    <div id="tab-withdraw" class="card" style="display:none;">
+      <div class="card-title">Withdraw Points</div>
+      <div class="form-group"><label>eSewa / Phone Number</label><input type="text" id="withdrawNum" placeholder="Enter your eSewa/phone number" /></div>
+      <div class="form-group"><label>Points to Withdraw</label><input type="number" id="withdrawPts" placeholder="Minimum 500 points" min="500" /></div>
+      <p class="text-muted mt-1" style="margin-bottom:1rem;">100 Points = NPR 80 | Minimum withdrawal: 500 Points</p>
+      <button class="btn" onclick="withdrawPoints()">REQUEST WITHDRAWAL</button>
+    </div>
+  </div>
+
+  <!-- ADMIN SECTION -->
+  <div id="admin" class="section">
+    <div class="card" style="margin-bottom:1.5rem;">
+      <div class="card-title">🔐 Admin Panel</div>
+      <div id="adminLogin">
+        <div class="form-group"><label>Admin Password</label><input type="password" id="adminPass" placeholder="Enter admin password" /></div>
+        <button class="btn" onclick="adminLogin()">LOGIN</button>
+        <p class="text-muted mt-1">Default password: <code style="color:var(--accent)">adarshh2024</code></p>
+      </div>
+      <div id="adminContent" style="display:none;">
+        <div class="admin-grid">
+          <!-- Add Tournament -->
+          <div class="card" style="margin:0;">
+            <div class="card-title" style="font-size:1rem;">➕ Add Tournament</div>
+            <div class="form-group"><label>Tournament Name</label><input type="text" id="tName" placeholder="e.g. Squad Showdown #5" /></div>
+            <div class="form-group"><label>Mode</label>
+              <select id="tMode"><option>Solo</option><option>Duo</option><option>Squad</option></select>
+            </div>
+            <div class="form-group"><label>Entry Fee (Points)</label><input type="number" id="tFee" placeholder="100" /></div>
+            <div class="form-group"><label>Prize Pool (NPR)</label><input type="number" id="tPrize" placeholder="1000" /></div>
+            <div class="form-group"><label>Total Slots</label><input type="number" id="tSlots" placeholder="12" /></div>
+            <div class="form-group"><label>Date & Time</label><input type="datetime-local" id="tDate" /></div>
+            <button class="btn" onclick="addTournament()">ADD TOURNAMENT</button>
+          </div>
+
+          <!-- Update Slots -->
+          <div class="card" style="margin:0;">
+            <div class="card-title" style="font-size:1rem;">🔄 Update Slots</div>
+            <div class="form-group"><label>Select Tournament</label>
+              <select id="slotTourney"></select>
+            </div>
+            <div class="form-group"><label>Filled Slots</label><input type="number" id="slotFilled" placeholder="0" /></div>
+            <button class="btn" onclick="updateSlots()">UPDATE SLOTS</button>
+
+            <div class="card-title" style="font-size:1rem;margin-top:1.5rem;">👑 Add Points to User</div>
+            <div class="form-group"><label>Phone Number</label><input type="text" id="addPtsPhone" placeholder="98XXXXXXXX" /></div>
+            <div class="form-group"><label>Points</label><input type="number" id="addPtsAmt" placeholder="100" /></div>
+            <button class="btn btn-outline" onclick="adminAddPoints()">ADD POINTS</button>
+          </div>
+        </div>
+
+        <!-- Codes -->
+        <div class="card mt-2">
+          <div class="card-title">🎟 Redeem Codes (1000 Generated)</div>
+          <div class="flex gap-2" style="margin-bottom:1rem;flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="filterCodes('all')">All</button>
+            <button class="btn btn-outline" onclick="filterCodes('unused')">Unused</button>
+            <button class="btn btn-outline" onclick="filterCodes('used')">Used</button>
+          </div>
+          <div id="codeGrid" class="code-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popup">
+  <div class="popup">
+    <div class="success-ring" id="popupIcon">✅</div>
+    <h3 id="popupTitle">Success!</h3>
+    <p id="popupMsg">Operation completed.</p>
+    <button class="close-btn" onclick="closePopup()">OK</button>
+  </div>
+</div>
+
+<script>
+// ── STATE ──
+let userPoints = parseInt(localStorage.getItem('axe_points') || '0');
+let usedCodes = JSON.parse(localStorage.getItem('axe_usedCodes') || '[]');
+let tournaments = JSON.parse(localStorage.getItem('axe_tournaments') || 'null');
+let currentRegTourney = null;
+
+// Generate 1000 codes
+function genCodes() {
+  let stored = localStorage.getItem('axe_codes');
+  if (stored) return JSON.parse(stored);
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const codes = [];
+  for (let i = 0; i < 1000; i++) {
+    let c = 'AXE-';
+    for (let j = 0; j < 4; j++) c += chars[Math.floor(Math.random()*chars.length)];
+    c += '-';
+    for (let j = 0; j < 4; j++) c += chars[Math.floor(Math.random()*chars.length)];
+    codes.push(c);
+  }
+  localStorage.setItem('axe_codes', JSON.stringify(codes));
+  return codes;
+}
+
+const ALL_CODES = genCodes();
+const CODE_VALUES = {};
+ALL_CODES.forEach((c, i) => {
+  CODE_VALUES[c] = i < 200 ? 50 : i < 600 ? 100 : i < 900 ? 200 : 500;
+});
+
+// Default tournaments
+if (!tournaments) {
+  tournaments = [
+    { id: 1, name: 'Solo Ranked Rush', mode: 'Solo', fee: 50, prize: 500, slots: 20, filled: 12, date: '2025-02-15T18:00', status: 'open' },
+    { id: 2, name: 'Squad War S3', mode: 'Squad', fee: 200, prize: 3000, slots: 12, filled: 12, date: '2025-02-16T19:30', status: 'full' },
+    { id: 3, name: 'Booyah Cup Duo', mode: 'Duo', fee: 100, prize: 1500, slots: 16, filled: 7, date: '2025-02-17T20:00', status: 'open' },
+    { id: 4, name: 'Weekly Clash', mode: 'Squad', fee: 150, prize: 2000, slots: 12, filled: 4, date: '2025-02-18T17:00', status: 'open' },
+  ];
+  saveTournaments();
+}
+
+function saveTournaments() {
+  localStorage.setItem('axe_tournaments', JSON.stringify(tournaments));
+}
+
+function savePoints() {
+  localStorage.setItem('axe_points', userPoints);
+  document.getElementById('userBalance').textContent = userPoints;
+}
+
+// ── WELCOME ──
+function dismissWelcome() {
+  const overlay = document.getElementById('welcomeOverlay');
+  overlay.style.animation = 'fadeInOverlay 0.4s ease reverse';
+  setTimeout(() => overlay.style.display = 'none', 400);
+  updateStats();
+  renderTournaments();
+  savePoints();
+}
+
+// ── NAV ──
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (id === 'tournaments') renderTournaments();
+  if (id === 'admin') renderAdminCodes();
+  if (id === 'points') savePoints();
+}
+
+// ── STATS ──
+function updateStats() {
+  document.getElementById('totalTourneys').textContent = tournaments.length;
+  const total = tournaments.reduce((a,t) => a + t.filled, 0);
+  document.getElementById('totalPlayers').textContent = total;
+}
+
+// ── TOURNAMENTS ──
+function renderTournaments() {
+  const grid = document.getElementById('tournamentGrid');
+  grid.innerHTML = '';
+  tournaments.forEach(t => {
+    const pct = Math.round((t.filled / t.slots) * 100);
+    const left = t.slots - t.filled;
+    const statusClass = t.status === 'full' ? 'badge-full' : t.status === 'live' ? 'badge-live' : 'badge-open';
+    const statusLabel = t.status === 'full' ? 'FULL' : t.status === 'live' ? '🔴 LIVE' : 'OPEN';
+    const dateStr = t.date ? new Date(t.date).toLocaleString('en-IN', {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}) : 'TBA';
+
+    const card = document.createElement('div');
+    card.className = 't-card';
+    card.innerHTML = `
+      <div class="t-card-banner"></div>
+      <div class="t-card-body">
+        <div class="t-card-header">
+          <div class="t-name">${t.name}</div>
+          <span class="t-badge ${statusClass}">${statusLabel}</span>
+        </div>
+        <div class="t-details">
+          <div class="t-detail"><div class="key">Mode</div><div class="val">${t.mode}</div></div>
+          <div class="t-detail"><div class="key">Entry</div><div class="val">${t.fee} pts</div></div>
+          <div class="t-detail"><div class="key">Prize</div><div class="val">₹${t.prize}</div></div>
+          <div class="t-detail"><div class="key">Date</div><div class="val">${dateStr}</div></div>
+        </div>
+        <div class="slots-bar">
+          <div class="slots-label"><span>Slots Filled</span><span>${t.filled}/${t.slots} (${left} left)</span></div>
+          <div class="slots-track"><div class="slots-fill" style="width:${pct}%"></div></div>
+        </div>
+        ${t.status !== 'full' ? `<button class="btn" style="width:100%;justify-content:center;" onclick="openRegister(${t.id})">REGISTER NOW</button>` : `<button class="btn btn-danger" style="width:100%;justify-content:center;cursor:not-allowed;opacity:0.6;" disabled>SLOTS FULL</button>`}
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  updateStats();
+
+  // Populate admin select
+  const sel = document.getElementById('slotTourney');
+  if (sel) {
+    sel.innerHTML = tournaments.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+  }
+}
+
+function openRegister(id) {
+  currentRegTourney = tournaments.find(t => t.id === id);
+  document.getElementById('regTourneyName').textContent = currentRegTourney.name;
+  document.getElementById('regFee').value = currentRegTourney.fee + ' Points';
+  document.getElementById('registerCard').style.display = 'block';
+  document.getElementById('registerCard').scrollIntoView({behavior:'smooth'});
+}
+
+function cancelRegister() {
+  document.getElementById('registerCard').style.display = 'none';
+  currentRegTourney = null;
+}
+
+function confirmRegister() {
+  const name = document.getElementById('regName').value.trim();
+  const uid = document.getElementById('regUID').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  if (!name || !uid || !phone) { showPopup('⚠️', 'Missing Info', 'Please fill all fields.', true); return; }
+  if (!currentRegTourney) return;
+  if (userPoints < currentRegTourney.fee) {
+    showPopup('❌', 'Insufficient Points', `You need ${currentRegTourney.fee} points. Load points from the Points section.`, true);
+    return;
+  }
+  userPoints -= currentRegTourney.fee;
+  savePoints();
+  currentRegTourney.filled = Math.min(currentRegTourney.filled + 1, currentRegTourney.slots);
+  if (currentRegTourney.filled >= currentRegTourney.slots) currentRegTourney.status = 'full';
+  saveTournaments();
+  cancelRegister();
+  renderTournaments();
+  showPopup('✅', 'Registered!', `You've joined <strong>${currentRegTourney ? currentRegTourney.name : 'the tournament'}</strong>.<br><br>UID: ${uid}<br>Room ID & Password will be sent before the match. Good luck, ${name}!`, false);
+}
+
+// ── POINTS TABS ──
+function showPTab(id, btn) {
+  ['redeem','esewa','withdraw'].forEach(t => {
+    document.getElementById('tab-' + t).style.display = t === id ? 'block' : 'none';
+  });
+  document.querySelectorAll('.ptab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function redeemCode() {
+  const code = document.getElementById('redeemInput').value.trim().toUpperCase();
+  if (!code) { showPopup('⚠️', 'Enter Code', 'Please enter a redeem code.', true); return; }
+  if (!ALL_CODES.includes(code)) { showPopup('❌', 'Invalid Code', 'This code does not exist. Check and try again.', true); return; }
+  if (usedCodes.includes(code)) { showPopup('❌', 'Already Used', 'This code has already been redeemed.', true); return; }
+  const pts = CODE_VALUES[code];
+  userPoints += pts;
+  usedCodes.push(code);
+  localStorage.setItem('axe_usedCodes', JSON.stringify(usedCodes));
+  savePoints();
+  document.getElementById('redeemInput').value = '';
+  showPopup('🎉', 'Code Redeemed!', `+${pts} Points added to your account.<br>New Balance: <strong style="color:var(--primary)">${userPoints} pts</strong>`, false);
+  renderAdminCodes();
+}
+
+function loadESewa() {
+  const num = document.getElementById('esewaNum').value.trim();
+  const amt = document.getElementById('esewaAmount').value;
+  if (!num || !amt) { showPopup('⚠️', 'Missing Info', 'Fill in eSewa number and amount.', true); return; }
+  showPopup('📨', 'Request Sent!', `Your load request for NPR ${amt} has been submitted.<br>eSewa: <strong>${num}</strong><br><br>Points will be credited after payment confirmation.`, false);
+  document.getElementById('esewaNum').value = '';
+  document.getElementById('esewaAmount').value = '';
+}
+
+function withdrawPoints() {
+  const num = document.getElementById('withdrawNum').value.trim();
+  const pts = parseInt(document.getElementById('withdrawPts').value);
+  if (!num) { showPopup('⚠️', 'Enter Number', 'Please enter your eSewa/phone number.', true); return; }
+  if (!pts || pts < 500) { showPopup('⚠️', 'Invalid Amount', 'Minimum withdrawal is 500 points.', true); return; }
+  if (pts > userPoints) { showPopup('❌', 'Insufficient Balance', `You only have ${userPoints} points.`, true); return; }
+  userPoints -= pts;
+  savePoints();
+  const npr = Math.round(pts * 0.8);
+  showPopup('✅', 'Done!', `Withdrawal request placed!<br><br>📱 Number: <strong>${num}</strong><br>💰 Amount: NPR <strong>${npr}</strong><br><br>You'll receive payment within 24 hours.`, false);
+  document.getElementById('withdrawNum').value = '';
+  document.getElementById('withdrawPts').value = '';
+}
+
+// ── ADMIN ──
+function adminLogin() {
+  if (document.getElementById('adminPass').value === 'adarshh2024') {
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminContent').style.display = 'block';
+    renderTournaments();
+    renderAdminCodes();
+  } else {
+    showPopup('❌', 'Wrong Password', 'Incorrect admin password.', true);
+  }
+}
+
+function addTournament() {
+  const name = document.getElementById('tName').value.trim();
+  const mode = document.getElementById('tMode').value;
+  const fee = parseInt(document.getElementById('tFee').value);
+  const prize = parseInt(document.getElementById('tPrize').value);
+  const slots = parseInt(document.getElementById('tSlots').value);
+  const date = document.getElementById('tDate').value;
+  if (!name || !fee || !prize || !slots) { showPopup('⚠️', 'Missing Info', 'Fill all tournament fields.', true); return; }
+  const newT = { id: Date.now(), name, mode, fee, prize, slots, filled: 0, date, status: 'open' };
+  tournaments.push(newT);
+  saveTournaments();
+  renderTournaments();
+  showPopup('✅', 'Tournament Added!', `"${name}" is now live.`, false);
+  ['tName','tFee','tPrize','tSlots','tDate'].forEach(id => document.getElementById(id).value = '');
+}
+
+function updateSlots() {
+  const id = parseInt(document.getElementById('slotTourney').value);
+  const filled = parseInt(document.getElementById('slotFilled').value);
+  const t = tournaments.find(t => t.id == id);
+  if (!t) return;
+  if (isNaN(filled) || filled < 0) { showPopup('⚠️', 'Invalid', 'Enter valid slot count.', true); return; }
+  t.filled = Math.min(filled, t.slots);
+  t.status = t.filled >= t.slots ? 'full' : 'open';
+  saveTournaments();
+  renderTournaments();
+  showPopup('✅', 'Slots Updated!', `${t.name}: ${t.filled}/${t.slots} slots.`, false);
+}
+
+function adminAddPoints() {
+  const phone = document.getElementById('addPtsPhone').value.trim();
+  const pts = parseInt(document.getElementById('addPtsAmt').value);
+  if (!phone || !pts) { showPopup('⚠️', 'Missing Info', 'Enter phone and points.', true); return; }
+  // In a real app, this would look up the user. Here we add to current session.
+  userPoints += pts;
+  savePoints();
+  showPopup('✅', 'Points Added!', `${pts} points added. (Session demo — in production this links to user accounts.)`, false);
+}
+
+function renderAdminCodes() {
+  const grid = document.getElementById('codeGrid');
+  if (!grid) return;
+  const filter = grid.dataset.filter || 'all';
+  filterCodes(filter);
+}
+
+function filterCodes(type) {
+  const grid = document.getElementById('codeGrid');
+  if (!grid) return;
+  grid.dataset.filter = type;
+  let codes = ALL_CODES;
+  if (type === 'used') codes = codes.filter(c => usedCodes.includes(c));
+  if (type === 'unused') codes = codes.filter(c => !usedCodes.includes(c));
+  grid.innerHTML = codes.slice(0, 200).map(c => `
+    <div class="code-item ${usedCodes.includes(c) ? 'used' : ''}">
+      <span>${c}</span>
+      <span class="copy-ico" onclick="copyCode('${c}')" title="Copy">⎘</span>
+    </div>
+  `).join('') + (codes.length > 200 ? `<div class="text-muted" style="grid-column:1/-1;padding:0.5rem;text-align:center;">Showing 200 of ${codes.length}</div>` : '');
+}
+
+function copyCode(code) {
+  navigator.clipboard.writeText(code).catch(() => {});
+  showPopup('📋', 'Copied!', `Code <strong>${code}</strong> copied to clipboard.`, false);
+}
+
+// ── POPUP ──
+function showPopup(icon, title, msg, isErr) {
+  document.getElementById('popupIcon').innerHTML = isErr ? '❌' : icon;
+  document.getElementById('popupTitle').textContent = title;
+  document.getElementById('popupMsg').innerHTML = msg;
+  document.getElementById('popup').classList.add('show');
+}
+
+function closePopup() {
+  document.getElementById('popup').classList.remove('show');
+}
+
+// ── INIT ──
+document.getElementById('userBalance').textContent = userPoints;
+</script>
+</body>
+</html>
